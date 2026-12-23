@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Wunsch lautet nur „Test“. Ich baue daher eine schlichte Verwaltung für Testeinträge mit Titel, Beschreibung, E-Mail-Adresse, Datum, Anzahl, Status, Priorität und Bestätigung. Das Team legt Einträge an, bearbeitet sie und verfolgt den Status von „Offen“ über „In Bearbeitung“ bis „Erledigt“. Für Besucher ohne Login wird nichts gebaut.",
+    "outside_users": [],
+    "roles": [
+      "Mitarbeiter"
+    ],
+    "main_tasks": [
+      "Testeinträge anlegen und bearbeiten",
+      "Status und Priorität verfolgen",
+      "Offene Einträge im Überblick behalten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Mitarbeiter",
+        "role": "standard",
+        "apps": [
+          "testeintraege"
+        ]
+      },
+      {
+        "persona": "Verantwortlicher",
+        "role": "administrator",
+        "apps": [
+          "testeintraege"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "testeintrag-erfassen",
+      "label": {
+        "de": "Testeintrag erfassen",
+        "en": "Record test entry"
+      },
+      "description": "Einen neuen Testeintrag mit allen Angaben anlegen. Er startet immer als „Offen“.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "testeintraege",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "titel": "user",
+            "beschreibung": "user",
+            "kontakt_email": "user",
+            "testdatum": "user",
+            "anzahl": "user",
+            "prioritaet": "user",
+            "status": "fixed:offen"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `testeintrag-erfassen` — Testeintrag erfassen\nEinen neuen Testeintrag mit allen Angaben anlegen. Er startet immer als „Offen“.\n\n## Your hook — import it, never rebuild what it owns\n`import { useTesteintragErfassenFlow } from '@/lib/journey/flows/TesteintragErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Titel und Beschreibung eingeben\n2. E-Mail-Adresse, Datum und Anzahl eintragen\n3. Priorität wählen\n4. Eintrag speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `testeintraege`:\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `beschreibung`: the user enters it (bind it through the layer: form.field/…)\n    - `kontakt_email`: the user enters it (bind it through the layer: form.field/…)\n    - `testdatum`: the user enters it (bind it through the layer: form.field/…)\n    - `anzahl`: the user enters it (bind it through the layer: form.field/…)\n    - `prioritaet`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `offen` — set it in the plan step's values, never ask\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Anlegen“ sets status=offen; „Anlegen und in Bearbeitung nehmen“ sets status=in_bearbeitung\n- shows: `testeintraege.titel`, `testeintraege.status`\n- next flows to offer: `testeintrag-bearbeiten`\n\n## Never write these — another flow or a tool owns them\n- `testeintraege.bestaetigt` (owner: intent `testeintrag-abschliessen`)\n"
+    },
+    {
+      "slug": "testeintrag-bearbeiten",
+      "label": {
+        "de": "Testeintrag in Bearbeitung nehmen",
+        "en": "Start working on test entry"
+      },
+      "description": "Einen offenen Testeintrag auswählen und auf „In Bearbeitung“ setzen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "testeintraege",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "fixed:in_bearbeitung",
+            "prioritaet": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `testeintrag-bearbeiten` — Testeintrag in Bearbeitung nehmen\nEinen offenen Testeintrag auswählen und auf „In Bearbeitung“ setzen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useTesteintragBearbeitenFlow } from '@/lib/journey/flows/TesteintragBearbeiten';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `testeintraege`: `{...flow.picks.testeintraege.select} {...flow.pick('testeintraege')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offenen Testeintrag auswählen\n2. Priorität prüfen und bei Bedarf ändern\n3. Status auf „In Bearbeitung“ setzen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `testeintraege`:\n    - `status`: fixed value `in_bearbeitung` — set it in the plan step's values, never ask\n    - `prioritaet`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `testeintraege` columns titel, prioritaet, testdatum, status\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Zurück auf Offen setzen“ sets status=offen\n- shows: `testeintraege.titel`, `testeintraege.status`\n- next flows to offer: `testeintrag-abschliessen`\n\n## Never write these — another flow or a tool owns them\n- `testeintraege.titel` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.beschreibung` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.kontakt_email` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.testdatum` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.anzahl` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.bestaetigt` (owner: intent `testeintrag-abschliessen`)\n"
+    },
+    {
+      "slug": "testeintrag-abschliessen",
+      "label": {
+        "de": "Testeintrag abschließen",
+        "en": "Complete test entry"
+      },
+      "description": "Einen Testeintrag in Bearbeitung bestätigen und auf „Erledigt“ setzen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "testeintraege",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "bestaetigt": "user",
+            "status": "fixed:erledigt"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `testeintrag-abschliessen` — Testeintrag abschließen\nEinen Testeintrag in Bearbeitung bestätigen und auf „Erledigt“ setzen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useTesteintragAbschliessenFlow } from '@/lib/journey/flows/TesteintragAbschliessen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `testeintraege`: `{...flow.picks.testeintraege.select} {...flow.pick('testeintraege')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Testeintrag in Bearbeitung auswählen\n2. Bestätigung setzen\n3. Status auf „Erledigt“ setzen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `testeintraege`:\n    - `bestaetigt`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `erledigt` — set it in the plan step's values, never ask\n\n## Reads\n- `testeintraege` columns titel, prioritaet, bestaetigt, status\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Abschluss zurücknehmen“ sets status=in_bearbeitung, bestaetigt=false\n- shows: `testeintraege.titel`, `testeintraege.status`\n\n## Never write these — another flow or a tool owns them\n- `testeintraege.titel` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.beschreibung` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.kontakt_email` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.testdatum` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.anzahl` (owner: intent `testeintrag-erfassen`)\n- `testeintraege.prioritaet` (owner: intent `testeintrag-erfassen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Testeinträge anlegen, bearbeiten und löschen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Testeinträge suchen und sortieren",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Anzahl der Einträge je Status oder Priorität",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "testeintraege": {
+      "titel": "intent:testeintrag-erfassen",
+      "beschreibung": "intent:testeintrag-erfassen",
+      "kontakt_email": "intent:testeintrag-erfassen",
+      "testdatum": "intent:testeintrag-erfassen",
+      "anzahl": "intent:testeintrag-erfassen",
+      "prioritaet": "intent:testeintrag-bearbeiten",
+      "status": "intent:testeintrag-abschliessen",
+      "bestaetigt": "intent:testeintrag-abschliessen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Offene Testeinträge",
+      "Einträge in Bearbeitung",
+      "Einträge nach Priorität",
+      "Noch nicht bestätigte Einträge"
+    ],
+    "hints": [
+      "Der Wunsch war sehr knapp, daher bleibt die Übersicht einfach.",
+      "Einträge mit hoher Priorität zuerst zeigen."
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

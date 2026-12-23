@@ -1,0 +1,14 @@
+{
+  "entities": {
+    "Testeinträge": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "testdatum",
+        "anzahl",
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur ein einzelnes Zahlenfeld ohne Datumspaar oder Preis gibt."
+    }
+  }
+}
