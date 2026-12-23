@@ -29,6 +29,10 @@ const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 const FlowsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FlowsPage })));
 // <custom:imports>
+const IntentTesteintragErfassenPage = lazy(() => import('@/pages/intents/TesteintragErfassenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentTesteintragBearbeitenPage = lazy(() => import('@/pages/intents/TesteintragBearbeitenPage'));
+const IntentTesteintragAbschliessenPage = lazy(() => import('@/pages/intents/TesteintragAbschliessenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -145,6 +149,9 @@ export default function App() {
                 <Route path="ablaeufe/:slug" element={<FlowsPage />} />
                 <Route path="ablaeufe/:slug/:tab" element={<FlowsPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/testeintrag-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentTesteintragErfassenPage /></Suspense>} />
+                <Route path="intents/testeintrag-bearbeiten" element={<Suspense fallback={<DashboardSkeleton />}><IntentTesteintragBearbeitenPage /></Suspense>} />
+                <Route path="intents/testeintrag-abschliessen" element={<Suspense fallback={<DashboardSkeleton />}><IntentTesteintragAbschliessenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}

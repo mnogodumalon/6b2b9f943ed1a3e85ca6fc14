@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconPlus, IconPlayerPlay, IconCircleCheck } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,9 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/testeintrag-erfassen', label: { de: 'Testeintrag erfassen', en: 'Record test entry' }, icon: IconPlus, description: 'Einen neuen Testeintrag mit allen Angaben anlegen.' },
+  { path: '/intents/testeintrag-bearbeiten', label: { de: 'Testeintrag in Bearbeitung nehmen', en: 'Start working on test entry' }, icon: IconPlayerPlay, description: 'Einen offenen Testeintrag auswählen und auf In Bearbeitung setzen.' },
+  { path: '/intents/testeintrag-abschliessen', label: { de: 'Testeintrag abschließen', en: 'Complete test entry' }, icon: IconCircleCheck, description: 'Einen Testeintrag in Bearbeitung bestätigen und auf Erledigt setzen.' },
   // </custom:intents>
 ];
 
@@ -52,7 +56,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with
